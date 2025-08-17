@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>United India Insurance Claim Form</title>
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    margin: 20px;
+    background: #fdfdfd;
+    color: #222;
+    line-height: 1.5;
+  }
+
+  /* Header */
+  .header { 
+    text-align: center; 
+    margin-bottom: 25px; 
+  }
+  .company-name { 
+    font-weight: 600; 
+    font-size: 16px; 
+    margin-bottom: 5px; 
+    color: #111;
+  }
+  .office-details { 
+    font-size: 10px; 
+    line-height: 1.4; 
+    margin-bottom: 8px; 
+    color: #666;
+  }
+  .claim-info { 
+    text-align: center; 
+    font-weight: 600; 
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: #007bff;
+    letter-spacing: 0.3px;
+  }
+
+  /* Search Section */
+  .search-section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  
+  .search-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .search-input {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 12px;
+    width: 220px;
+    transition: 0.2s ease-in-out;
+  }
+  
+  .search-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+  }
+  
+  .search-btn, .pdf-btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  .search-btn {
+    background: #007bff;
+    color: white;
+  }
+  .search-btn:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+  }
+  
+  .pdf-btn {
+    background: #28a745;
+    color: white;
+  }
+  .pdf-btn:hover {
+    background: #218838;
+    transform: translateY(-1px);
+  }
+  
+  .loading {
+    display: none;
+    color: #888;
+    font-size: 11px;
+  }
+  
+  .error {
+    color: #d9534f;
+    font-size: 11px;
+    display: none;
+  }
+  .success {
+    color: #28a745;
+    font-size: 11px;
+    display: none;
+  }
+
+  /* Form sections */
+  .form-section { margin-bottom: 18px; }
+  .form-row { 
+    display: flex; 
+    margin-bottom: 6px; 
+    align-items: center; 
+    flex-wrap: wrap; 
+  }
+  .form-field { 
+    margin-right: 20px; 
+    display: flex; 
+    align-items: center; 
+  }
+  .form-field label { 
+    margin-right: 6px; 
+    font-weight: 600; 
+    font-size: 11px;
+    color: #333;
+  }
+  
+  /* Inputs */
+  .underline, .underline-long {
+    border-bottom: 1px solid #555;
+    display: inline-block;
+    height: 18px;
+    padding: 0 6px;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    outline: none;
+    font-size: 11px;
+    color: #111;
+    transition: 0.2s ease-in-out;
+  }
+  .underline { min-width: 90px; }
+  .underline-long { min-width: 140px; }
+  
+  .underline:focus, .underline-long:focus {
+    background: #f0f8ff;
+    border-bottom-color: #007bff;
+  }
+
+  /* Divider */
+  .divider {
+    border-top: 2px solid #333;
+    margin: 15px 0 25px 0;
+  }
+
+  /* Layout */
+  .main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  /* Checklist */
+  .checkbox-section { display: flex; flex-direction: column; flex-wrap: wrap; }
+  .checkbox-item { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 8px; 
+    font-size: 10px;
+    color: #444;
+  }
+  
+  /* Replace the existing checkbox CSS in your HTML file */
+
+.checkbox {
+  width: 20px; 
+  height: 20px;
+  border: 1px solid #555;
+  margin-right: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  background: white;
+}
+
+.checkbox.checked {
+  background: #4CAF50;
+  border-color: #4CAF50;
+  color: white;
+}
+
+.checkbox.checked::before {
+  content: "✓";
+}
+
+.checkbox.cross {
+  background: #f44336;
+  border-color: #f44336;
+  color: white;
+}
+
+.checkbox.cross::before {
+  content: "✗";
+}
+  /* Payment + Assessment */
+  .payment-section, .assessment-section {
+    border: 1.5px solid #333;
+    padding: 12px;
+    margin-bottom: 18px;
+    width: 320px;
+    font-size: 10px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .payment-title, .assessment-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: #007bff;
+  }
+
+  .payment-row, .assessment-row {
+    display: flex;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .payment-label, .assessment-label {
+    width: 120px;
+    font-size: 10px;
+    color: #555;
+  }
+  .payment-input, .assessment-input {
+    border-bottom: 1px solid #666;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    background: transparent;
+    outline: none;
+    font-size: 10px;
+    padding: 2px;
+    flex: 1;
+    margin-left: 6px;
+    transition: 0.2s;
+  }
+  .payment-input:focus, .assessment-input:focus {
+    background: #f0f8ff;
+    border-bottom-color: #007bff;
+  }
+
+  /* Documents */
+  .documents-section {
+    margin-top: 20px;
+    background: #fafafa;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  
+  .documents-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 12px;
+    color: #222;
+  }
+  
+  .document-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  
+  .document-item {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  
+  .document-item:hover {
+    background: #eef6ff;
+    border-color: #007bff;
+    transform: translateY(-2px);
+  }
+  
+  .document-name {
+    font-weight: 600;
+    font-size: 11px;
+    color: #222;
+    margin-bottom: 4px;
+  }
+  
+  .document-type {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 3px;
+  }
+  
+  .document-size {
+    font-size: 9px;
+    color: #999;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 2% auto;
+    width: 90%; height: 90%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  
+  .modal-header {
+    background: #007bff;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modal-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .close {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+  
+  .close:hover { opacity: 0.75; }
+  
+  .modal-body {
+    height: calc(100% - 60px);
+    overflow: auto;
+  }
+  
+  .document-viewer {
+    width: 100%; height: 100%; border: none;
+  }
+  
+  .document-error {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+  }
+
+  /* Hide docs initially */
+  .documents-section { display: none; }
+</style>
+
+</head>
+<body>
+  <div class="header">
+    <div class="company-name">UNITED INDIA INSURANCE COMPANY LTD.</div>
+    <div class="office-details">
+      DIVISIONAL OFFICE<br>
+      C.T.O. 3rd, 34, 35, 36/44B, GROUND FLOOR,<br>
+      VIPUL TRADE CENTRE, SECTOR-48,<br>
+      SOHNA ROAD, GURUGRAM-122001
+    </div>
+    <div class="claim-info">CLAIM NO.: <input type="text" id="claim-no" class="underline" placeholder="Enter claim no"></div>
+    <div style="text-align: center; font-weight: bold; margin-bottom: 20px;">CLAIM NOTE / CHECKLIST</div>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-form">
+      <label for="policy-search" style="font-weight: bold; font-size: 14px;">Search by Policy Number:</label>
+      <input type="text" id="policy-search" class="search-input" placeholder="Enter policy number">
+      <button onclick="searchPolicy()" class="search-btn">🔍 Search</button>
+      <button onclick="downloadPDF()" class="pdf-btn">📄 Download PDF</button>
+    </div>
+    <div id="loading" class="loading">🔄 Searching...</div>
+    <div id="error" class="error"></div>
+    <div id="success" class="success"></div>
+  </div>
+
+  <!-- Form details -->
+  <div class="form-section">
+    <div class="form-row">
+      <div class="form-field"><label>DATE AND TIME OF ACCIDENT:</label><input type="text" id="accident-date" class="underline-long" placeholder="Enter date & time"></div>
+      <div class="form-field"><label>PINCODE:</label><input type="text" id="pincode" class="underline" placeholder="Enter pincode"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>TYPE OF POLICY:</label><input type="text" id="policy-type" class="underline" placeholder="Enter policy type"></div>
+      <div class="form-field"><label>MAKE & MODEL:</label><input type="text" id="make-model" class="underline-long" placeholder="Enter make & model"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>POLICY NO:</label><input type="text" id="policy-no" class="underline" placeholder="Enter policy no"></div>
+      <div class="form-field"><label>WEF:</label><input type="text" id="wef-own" class="underline" placeholder="Enter WEF"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>PREVIOUS POLICY NO:</label><input type="text" id="prev-policy" class="underline-long" placeholder="Enter previous policy no"></div>
+      <div class="form-field"><label>WEF:</label><input type="text" id="wef-liability" class="underline" placeholder="Enter WEF"></div>
+    </div>
+    <div class="form-row"><div class="form-field"><label>INSURED:</label><input type="text" id="insured" class="underline-long" placeholder="Enter insured name"></div></div>
+    <div class="form-row"><div class="form-field"><label>VEHICLE NO:</label><input type="text" id="vehicle-no" class="underline" placeholder="Enter vehicle no"></div></div>
+    <div class="form-row"><div class="form-field"><label>ENG NO:</label><input type="text" id="eng-no" class="underline" placeholder="Enter engine no"></div></div>
+    <div class="form-row">
+      <div class="form-field"><label>HP DEP:</label><input type="text" id="hp-dep" class="underline" placeholder="Enter HP DEP"></div>
+      <div class="form-field"><label>CH.NO:</label><input type="text" id="ch-no" class="underline" placeholder="Enter chassis no"></div>
+      <div class="form-field"><label>CNG:</label><input type="text" id="cng" class="underline" placeholder="Yes/No"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>FIR NO:</label><input type="text" id="fir-no" class="underline" placeholder="Enter FIR no"></div>
+      <div class="form-field"><label>DT:</label><input type="text" id="fir-dt" class="underline" placeholder="Enter date"></div>
+      <div class="form-field"><label>EXCESS:</label><input type="text" id="excess" class="underline" placeholder="Enter excess"></div>
+    </div>
+    <div class="form-row"><div class="form-field"><label>IDV:</label><input type="text" id="idv" class="underline" placeholder="Enter IDV"></div></div>
+    <div class="form-row"><div class="form-field"><label>PAYMENT TO:</label><input type="text" id="payment-to" class="underline" placeholder="Enter payment to"></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="main-content">
+    <!-- Enhanced Checklist with tick/cross options -->
+    <div class="checkbox-section">
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="claim-intimation"></div>
+        </div>
+        <span class="checkbox-label">Claim Intimation</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="claim-form"></div>
+        </div>
+        <span class="checkbox-label">Claim Form (Signed)</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="estimate-rs"></div>
+        </div>
+        <span class="checkbox-label">Estimate R & S</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="date"></div>
+        </div>
+        <span class="checkbox-label">DATE:</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="suppl-estimate"></div>
+        </div>
+        <span class="checkbox-label">Suppl Estimate</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="rc-copy"></div>
+        </div>
+        <span class="checkbox-label">RC Copy (Verified by surveyor)</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="dl-copy"></div>
+        </div>
+        <span class="checkbox-label">DL Copy (Verified by surveyor)</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="policy-copy"></div>
+        </div>
+        <span class="checkbox-label">Policy Copy</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="previous-ins-policy"></div>
+        </div>
+        <span class="checkbox-label">Previous Ins. Policy</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="64vb-compliance"></div>
+        </div>
+        <span class="checkbox-label">64VB Compliance</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="ncb-confirmation"></div>
+        </div>
+        <span class="checkbox-label">NCB Confirmation</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="spot-report"></div>
+        </div>
+        <span class="checkbox-label">Spot Report</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="final-survey-report"></div>
+        </div>
+        <span class="checkbox-label">Final Survey Report</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="break-transfer-cng"></div>
+        </div>
+        <span class="checkbox-label">Break/Transfer/CNG Endorsement</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="pre-inspection"></div>
+        </div>
+        <span class="checkbox-label">Pre Inspection Report</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="previous-claim"></div>
+        </div>
+        <span class="checkbox-label">Previous Claim</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="final-bills"></div>
+        </div>
+        <span class="checkbox-label">Final Bills/Invoice</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="satisfaction-voucher"></div>
+        </div>
+        <span class="checkbox-label">Satisfaction Voucher</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="discharge-voucher"></div>
+        </div>
+        <span class="checkbox-label">Discharge Voucher</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="payment-receipt"></div>
+        </div>
+        <span class="checkbox-label">Payment Receipt</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="id-proof"></div>
+        </div>
+        <span class="checkbox-label">ID PROOF OF INSURED (AADHAR/PANCARD)</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="bank-details"></div>
+        </div>
+        <span class="checkbox-label">Payment to Insured/Dealer (Bank Details)</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="ac-no"></div>
+        </div>
+        <span class="checkbox-label">A/c No.</span>
+      </div>
+      <div class="checkbox-item">
+        <div class="checkbox-container">
+          <div class="checkbox" data-item="ifsc-no"></div>
+        </div>
+        <span class="checkbox-label">IFSC No.</span>
+      </div>
+    </div>
+
+    <!-- Right: Payment & Assessment with Input Fields -->
+    <div>
+      <div class="payment-section">
+        <div class="payment-title">Payment To</div>
+        <div class="payment-row">
+          <span class="payment-label">Tax Invoice No.:</span>
+          <input type="text" class="payment-input" id="tax-invoice-no" placeholder="Invoice number">
+          <span style="margin-left: 10px; font-size: 8px;">Amount:</span>
+          <input type="text" class="payment-input" id="invoice-amount" placeholder="Amount" style="width: 80px;">
+        </div>
+        <div class="payment-row">
+          <span class="payment-label">Date:</span>
+          <input type="text" class="payment-input" id="invoice-date" placeholder="Date">
+        </div>
+        <div class="payment-row">
+          <span class="payment-label">Dealer GST No:</span>
+          <input type="text" class="payment-input" id="dealer-gst" placeholder="GST number">
+        </div>
+        <div class="payment-row">
+          <span class="payment-label">Surveyor:</span>
+          <input type="text" class="payment-input" id="surveyor-name" placeholder="Surveyor name">
+          <span style="margin-left: 10px; font-size: 8px;">DOA:</span>
+          <input type="text" class="payment-input" id="doa" placeholder="DOA" style="width: 80px;">
+        </div>
+        <div class="payment-row">
+          <span class="payment-label">Loss Assessed:</span>
+          <input type="text" class="payment-input" id="loss-assessed" placeholder="Amount">
+          <span style="margin-left: 10px; font-size: 8px;">RE-INSP:</span>
+          <input type="text" class="payment-input" id="re-insp" placeholder="Y/N" style="width: 60px;">
+        </div>
+      </div>
+
+      <div class="assessment-section">
+        <div class="assessment-title">Assessment</div>
+        <div class="assessment-row">
+          <span class="assessment-label">PART+GST @28%:</span>
+          <input type="text" class="assessment-input" id="part-gst-28" placeholder="Enter amount">
+        </div>
+        <div class="assessment-row">
+          <span class="assessment-label">PART+GST @18%:</span>
+          <input type="text" class="assessment-input" id="part-gst-18" placeholder="Enter amount">
+        </div>
+        <div class="assessment-row">
+          <span class="assessment-label">LABOUR+GST @18%:</span>
+          <input type="text" class="assessment-input" id="labour-gst-18" placeholder="Enter amount">
+        </div>
+
+        <div class="assessment-summary">
+          <div>
+            <span>TOTAL:</span>
+            <input type="text" id="assessment-total" placeholder="Auto calculated" readonly>
+          </div>
+          <div>
+            <span>LESS EXCESS:</span>
+            <input type="text" id="less-excess" placeholder="Enter amount">
+          </div>
+          <div>
+            <span>LESS SALVAGE:</span>
+            <input type="text" id="less-salvage" placeholder="Enter amount">
+          </div>
+          <div style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 2px 0;">
+            <span style="font-weight: bold;">CLAIM PAYABLE:</span>
+            <input type="text" id="claim-payable" placeholder="Auto calculated" readonly style="font-weight: bold;">
+          </div>
+        </div>
+        <div class="signature-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents Section -->
+  <div id="documents-section" class="documents-section">
+    <div class="documents-title">📁 Available Documents</div>
+    <div id="document-list" class="document-list">
+      <!-- Documents will be populated here -->
+    </div>
+  </div>
+
+  <!-- Modal for document viewing -->
+  <div id="documentModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modal-title" class="modal-title">Document Viewer</span>
+        <button class="close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="document-error" class="document-error" style="display: none;">
+          Unable to load document. Please check if the file exists and is accessible.
+        </div>
+        <iframe id="document-viewer" class="document-viewer" style="display: none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:5000/api';
+
+    function searchPolicy() {
+      const policyNumber = document.getElementById('policy-search').value.trim();
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+      const success = document.getElementById('success');
+      
+      if (!policyNumber) {
+        showError('Please enter a policy number');
+        return;
+      }
+
+      // Show loading
+      loading.style.display = 'block';
+      error.style.display = 'none';
+      success.style.display = 'none';
+      
+      // Clear previous data
+      clearFormData();
+      hideDocuments();
+
+      // Make API call
+      fetch(`${API_BASE_URL}/search`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ policy_number: policyNumber })
+      })
+      .then(response => response.json())
+      .then(data => {
+        loading.style.display = 'none';
+        
+        if (data.error) {
+          showError(data.error);
+          if (data.debug_info && data.debug_info.sample_policy_numbers.length > 0) {
+            showError(`${data.error}. Available policy numbers: ${data.debug_info.sample_policy_numbers.slice(0, 3).join(', ')}...`);
+          }
+        } else {
+          populateFormData(data.policy_info);
+          populateDocuments(data.documents);
+          showDocuments();
+          showSuccess(`✅ Policy found! Loaded ${data.documents.length} documents.`);
+        }
+      })
+      .catch(err => {
+        loading.style.display = 'none';
+        showError('❌ Network error. Please make sure the Flask server is running on http://localhost:5000');
+        console.error('Error:', err);
+      });
+    }
+
+    function downloadPDF() {
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+      const success = document.getElementById('success');
+      
+      // Collect all form data including new fields
+      const formData = {
+        claim_no: document.getElementById('claim-no').value || '',
+        accident_date: document.getElementById('accident-date').value || '',
+        pincode: document.getElementById('pincode').value || '',
+        policy_type: document.getElementById('policy-type').value || '',
+        make_model: document.getElementById('make-model').value || '',
+        policy_no: document.getElementById('policy-no').value || '',
+        wef_own: document.getElementById('wef-own').value || '',
+        prev_policy: document.getElementById('prev-policy').value || '',
+        wef_liability: document.getElementById('wef-liability').value || '',
+        insured: document.getElementById('insured').value || '',
+        vehicle_no: document.getElementById('vehicle-no').value || '',
+        eng_no: document.getElementById('eng-no').value || '',
+        hp_dep: document.getElementById('hp-dep').value || '',
+        ch_no: document.getElementById('ch-no').value || '',
+        cng: document.getElementById('cng').value || '',
+        fir_no: document.getElementById('fir-no').value || '',
+        fir_dt: document.getElementById('fir-dt').value || '',
+        excess: document.getElementById('excess').value || '',
+        idv: document.getElementById('idv').value || '',
+        payment_to: document.getElementById('payment-to').value || '',
+        // Payment section
+        tax_invoice_no: document.getElementById('tax-invoice-no').value || '',
+        invoice_amount: document.getElementById('invoice-amount').value || '',
+        invoice_date: document.getElementById('invoice-date').value || '',
+        dealer_gst: document.getElementById('dealer-gst').value || '',
+        surveyor_name: document.getElementById('surveyor-name').value || '',
+        doa: document.getElementById('doa').value || '',
+        loss_assessed: document.getElementById('loss-assessed').value || '',
+        re_insp: document.getElementById('re-insp').value || '',
+        // Assessment section
+        part_gst_28: document.getElementById('part-gst-28').value || '',
+        part_gst_18: document.getElementById('part-gst-18').value || '',
+        labour_gst_18: document.getElementById('labour-gst-18').value || '',
+        assessment_total: document.getElementById('assessment-total').value || '',
+        less_excess: document.getElementById('less-excess').value || '',
+        less_salvage: document.getElementById('less-salvage').value || '',
+        claim_payable: document.getElementById('claim-payable').value || '',
+        // Checkbox statuses
+        checklist_items: getChecklistData()
+      };
+
+      // Show loading
+      loading.style.display = 'block';
+      error.style.display = 'none';
+      success.style.display = 'none';
+
+      // Make API call to generate PDF
+      fetch(`${API_BASE_URL}/generate-pdf`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => {
+        loading.style.display = 'none';
+        
+        if (!response.ok) {
+          throw new Error('Failed to generate PDF');
+        }
+        
+        // Handle the PDF download
+        return response.blob();
+      })
+      .then(blob => {
+        // Create download link
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `claim_form_${formData.policy_no || 'unknown'}_${new Date().toISOString().slice(0,10)}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        showSuccess('✅ PDF downloaded successfully!');
+      })
+      .catch(err => {
+        loading.style.display = 'none';
+        showError('❌ Error generating PDF. Please try again.');
+        console.error('PDF generation error:', err);
+      });
+    }
+
+    function getChecklistData() {
+      const checkboxes = document.querySelectorAll('.checkbox');
+      const checklistData = {};
+      
+      checkboxes.forEach(checkbox => {
+        const item = checkbox.getAttribute('data-item');
+        let status = 'unchecked';
+        if (checkbox.classList.contains('checked')) {
+          status = 'checked';
+        } else if (checkbox.classList.contains('cross')) {
+          status = 'cross';
+        }
+        checklistData[item] = status;
+      });
+      
+      return checklistData;
+    }
+
+    function showError(message) {
+      const error = document.getElementById('error');
+      error.innerHTML = message;
+      error.style.display = 'block';
+    }
+
+    function showSuccess(message) {
+      const success = document.getElementById('success');
+      success.innerHTML = message;
+      success.style.display = 'block';
+    }
+
+    function clearFormData() {
+  const fields = [
+    'accident-date', 'pincode', 'policy-type', 'make-model', 'policy-no', 
+    'wef-own', 'prev-policy', 'wef-liability', 'insured', 'vehicle-no', 
+    'eng-no', 'hp-dep', 'ch-no', 'cng', 'fir-no', 'fir-dt', 'excess', 
+    'idv', 'payment-to', 'claim-no',
+    // Payment fields
+    'tax-invoice-no', 'invoice-amount', 'invoice-date', 'dealer-gst',
+    'surveyor-name', 'doa', 'loss-assessed', 're-insp',
+    // Assessment fields
+    'part-gst-28', 'part-gst-18', 'labour-gst-18', 'assessment-total',
+    'less-excess', 'less-salvage', 'claim-payable'
+  ];
+  
+  fields.forEach(field => {
+    const element = document.getElementById(field);
+    if (element) element.value = '';
+  });
+
+  // Reset checkboxes to default checked state (instead of clearing them)
+  const checkboxes = document.querySelectorAll('.checkbox');
+  checkboxes.forEach(checkbox => {
+    checkbox.classList.remove('cross');
+    checkbox.classList.add('checked'); // Set all to checked by default
+  });
+}
+
+    function populateFormData(policyInfo) {
+      // Updated field mapping based on your requirements
+      const fieldMapping = {
+        'accident-date': 'policy_date_and_time_of_accident',
+        'pincode': 'policy_pincode',
+        'policy-type': 'policy_type_of_policy',
+        'make-model': 'policy_make_&_model',
+        'policy-no': 'policy_policy_no',
+        'wef-own': 'policy_w_e_f___own_damage_',
+        'prev-policy': 'policy_previous_policy_no',
+        'wef-liability': 'policy_w_e_f___liability_',
+        'insured': 'policy_insured',
+        'vehicle-no': 'policy_vechile_no',
+        'eng-no': 'policy_eng_no',
+        'hp-dep': 'policy_nip_dep',
+        'ch-no': 'policy_ch_no',
+        'cng': 'policy_cng_tick_or_worng',
+        'fir-no': 'policy_fir_no',
+        'fir-dt': 'policy_dt_',
+        'excess': 'policy_excess',
+        'idv': 'policy_idv',
+        'payment-to': 'policy_payment_to',
+        'claim-no': 'document_claim_no'
+      };
+
+      console.log('Policy Info received:', policyInfo);
+      console.log('Available keys:', Object.keys(policyInfo));
+
+      Object.entries(fieldMapping).forEach(([elementId, dataKey]) => {
+        const element = document.getElementById(elementId);
+        const value = policyInfo[dataKey];
+        
+        if (element && value !== null && value !== undefined && value !== '') {
+          element.value = String(value);
+          console.log(`Populated ${elementId} with: ${value}`);
+        } else {
+          console.log(`No value found for ${elementId} (looking for key: ${dataKey})`);
+        }
+      });
+    }
+
+    function populateDocuments(documents) {
+      const documentList = document.getElementById('document-list');
+      documentList.innerHTML = '';
+
+      documents.forEach((doc, index) => {
+        const docElement = document.createElement('div');
+        docElement.className = 'document-item';
+        docElement.onclick = () => openDocument(doc);
+        
+        docElement.innerHTML = `
+          <div class="document-name">📄 ${doc.document_name || 'Unknown Document'}</div>
+          <div class="document-type">Type: ${doc.document_type || 'Unknown'}</div>
+          <div class="document-size">Size: ${doc.file_size || 'Unknown'}</div>
+          <div style="font-size: 8px; color: #aaa; margin-top: 5px;">Click to view</div>
+        `;
+        
+        documentList.appendChild(docElement);
+      });
+    }
+
+    function showDocuments() {
+      document.getElementById('documents-section').style.display = 'block';
+    }
+
+    function hideDocuments() {
+      document.getElementById('documents-section').style.display = 'none';
+    }
+
+    function openDocument(doc) {
+      const modal = document.getElementById('documentModal');
+      const modalTitle = document.getElementById('modal-title');
+      const viewer = document.getElementById('document-viewer');
+      const error = document.getElementById('document-error');
+      
+      modalTitle.textContent = doc.document_name || 'Unknown Document';
+      
+      // Encode file path for URL
+      const encodedPath = (doc.file_path || '').replace(/\\/g, '||');
+      const documentUrl = `${API_BASE_URL}/document/${encodedPath}`;
+      
+      // Show modal
+      modal.style.display = 'block';
+      
+      // Hide error and viewer initially
+      error.style.display = 'none';
+      viewer.style.display = 'none';
+      
+      // Check if it's a viewable file type
+      const viewableTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/gif', 'text/plain'];
+      
+      if (viewableTypes.includes(doc.mime_type)) {
+        viewer.src = documentUrl;
+        viewer.style.display = 'block';
+        
+        viewer.onload = () => {
+          console.log('Document loaded successfully');
+        };
+        
+        viewer.onerror = () => {
+          viewer.style.display = 'none';
+          error.innerHTML = `
+            <h3>❌ Unable to load document</h3>
+            <p>The file "${doc.document_name}" could not be loaded.</p>
+            <p>This might be due to:</p>
+            <ul style="text-align: left; display: inline-block;">
+              <li>File path issues</li>
+              <li>Server access permissions</li>
+              <li>Network connectivity</li>
+            </ul>
+            <a href="${documentUrl}" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">
+              🔗 Try opening in new tab
+            </a>
+          `;
+          error.style.display = 'block';
+        };
+      } else {
+        error.innerHTML = `
+          <h3>📁 File Preview Not Available</h3>
+          <p>This file type (${doc.mime_type || 'unknown'}) cannot be previewed in the browser.</p>
+          <a href="${documentUrl}" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold; font-size: 16px;">
+            📥 Click here to download: ${doc.document_name}
+          </a>
+          <br><br>
+          <div style="font-size: 12px; color: #888;">
+            File size: ${doc.file_size || 'Unknown'}<br>
+            Type: ${doc.document_type || 'Unknown'}
+          </div>
+        `;
+        error.style.display = 'block';
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('documentModal');
+      const viewer = document.getElementById('document-viewer');
+      
+      modal.style.display = 'none';
+      viewer.src = '';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('documentModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Allow search on Enter key
+    document.getElementById('policy-search').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchPolicy();
+      }
+    });
+// Replace the existing checkbox functionality in your HTML file
+// Replace the checkbox functionality in your HTML file
+
+document.addEventListener('DOMContentLoaded', function() {
+  const checkboxes = document.querySelectorAll('.checkbox');
+  
+  checkboxes.forEach(checkbox => {
+    // Set default to checked (tick)
+    checkbox.classList.add('checked');
+    
+    checkbox.addEventListener('click', function() {
+      if (this.classList.contains('checked')) {
+        // Switch from tick to cross
+        this.classList.remove('checked');
+        this.classList.add('cross');
+      } else {
+        // Switch from cross to tick
+        this.classList.remove('cross');
+        this.classList.add('checked');
+      }
+    });
+  });
+
+  // Keep your existing auto-calculate functionality
+  const assessmentInputs = ['part-gst-28', 'part-gst-18', 'labour-gst-18'];
+  const deductionInputs = ['less-excess', 'less-salvage'];
+  
+  assessmentInputs.concat(deductionInputs).forEach(inputId => {
+    const input = document.getElementById(inputId);
+    if (input) {
+      input.addEventListener('input', calculateAssessmentTotals);
+    }
+  });
+});
+// Replace these functions in your HTML file
+
+function getChecklistData() {
+  const checkboxes = document.querySelectorAll('.checkbox');
+  const checklistData = {};
+  
+  checkboxes.forEach(checkbox => {
+    const item = checkbox.getAttribute('data-item');
+    // Only two states: checked (tick) or cross
+    if (checkbox.classList.contains('cross')) {
+      checklistData[item] = 'cross';
+    } else {
+      checklistData[item] = 'checked'; // Default state
+    }
+  });
+  
+  return checklistData;
+}
+
+function clearFormData() {
+  const fields = [
+    'accident-date', 'pincode', 'policy-type', 'make-model', 'policy-no', 
+    'wef-own', 'prev-policy', 'wef-liability', 'insured', 'vehicle-no', 
+    'eng-no', 'hp-dep', 'ch-no', 'cng', 'fir-no', 'fir-dt', 'excess', 
+    'idv', 'payment-to', 'claim-no',
+    'tax-invoice-no', 'invoice-amount', 'invoice-date', 'dealer-gst',
+    'surveyor-name', 'doa', 'loss-assessed', 're-insp',
+    'part-gst-28', 'part-gst-18', 'labour-gst-18', 'assessment-total',
+    'less-excess', 'less-salvage', 'claim-payable'
+  ];
+  
+  fields.forEach(field => {
+    const element = document.getElementById(field);
+    if (element) element.value = '';
+  });
+
+  // Reset all checkboxes to tick (checked) state
+  const checkboxes = document.querySelectorAll('.checkbox');
+  checkboxes.forEach(checkbox => {
+    checkbox.classList.remove('cross');
+    checkbox.classList.add('checked');
+  });
+}
+    // Debug function to test API connection
+    function testConnection() {
+      fetch(`${API_BASE_URL}/debug`)
+        .then(response => response.json())
+        .then(data => {
+          console.log('API Debug Info:', data);
+          if (data.unique_policy_numbers && data.unique_policy_numbers.length > 0) {
+            showSuccess(`✅ Connected to API! Found ${data.total_records} records with ${data.unique_policy_numbers.length} unique policies.`);
+          } else {
+            showError('⚠️ API connected but no policy data found.');
+          }
+        })
+        .catch(err => {
+          showError('❌ Cannot connect to API. Make sure Flask server is running.');
+          console.error('Connection test failed:', err);
+        });
+    }
+
+    // Test connection on page load
+    window.addEventListener('load', function() {
+      testConnection();
+    });
+  </script>
+</body>
+</html>
